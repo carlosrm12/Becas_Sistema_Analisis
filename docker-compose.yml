@@ -1,0 +1,71 @@
+version: "3.8"
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: saib_db
+    environment:
+      POSTGRES_DB: saib_db
+      POSTGRES_USER: saib_user
+      POSTGRES_PASSWORD: saib_secure_password_2026
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init_db.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saib_user -d saib_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - saib_network
+    restart: always
+
+  # Backend FastAPI
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: saib_backend
+    environment:
+      DATABASE_URL: postgresql://saib_user:saib_secure_password_2026@db:5432/saib_db
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - saib_network
+    restart: always
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: saib_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:8000
+    #volumes:
+    #  - ./frontend:/app
+    # - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - saib_network
+    restart: always
+
+volumes:
+  postgres_data:
+
+networks:
+  saib_network:
+    driver: bridge

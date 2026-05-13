@@ -1,0 +1,192 @@
+.roster-management {
+  max-width: 1200px;
+}
+
+.roster-management.empty {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--gray-600);
+}
+
+.upload-section {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  margin-bottom: var(--spacing-2xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-section h3 {
+  margin-top: 0;
+}
+
+.upload-area {
+  border: 2px dashed var(--primary-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  background: rgba(30, 64, 175, 0.05);
+  position: relative;
+  cursor: pointer;
+}
+
+#file-input {
+  display: none;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  cursor: pointer;
+}
+
+.upload-label span {
+  color: var(--gray-700);
+  font-weight: var(--font-weight-medium);
+}
+
+.file-name {
+  color: var(--success-color);
+  font-weight: var(--font-weight-medium);
+  margin: var(--spacing-md) 0;
+}
+
+.btn-upload {
+  background: var(--primary-color);
+  color: white;
+  padding: var(--spacing-md) var(--spacing-2xl);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  margin-top: var(--spacing-md);
+  transition: background var(--transition-fast);
+}
+
+.btn-upload:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-upload:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.help-text {
+  font-size: var(--font-size-sm);
+  color: var(--gray-600);
+  margin-top: var(--spacing-md);
+  margin-bottom: 0;
+}
+
+.stats-box {
+  background: linear-gradient(
+    135deg,
+    var(--info-color) 0%,
+    var(--primary-color) 100%
+  );
+  color: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.stats-box p {
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.roster-table-section {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-header h3 {
+  margin: 0;
+}
+
+.btn-danger {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger-color);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--danger-color);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: all var(--transition-fast);
+}
+
+.btn-danger:hover {
+  background: var(--danger-color);
+  color: white;
+}
+
+.roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.roster-table thead {
+  background: var(--gray-50);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.roster-table th {
+  padding: var(--spacing-md);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-900);
+}
+
+.roster-table td {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.roster-table tbody tr:hover {
+  background: var(--gray-50);
+}
+
+.status {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.status.valid {
+  color: var(--success-color);
+}
+
+.status.invalid {
+  color: var(--danger-color);
+}
+
+.empty {
+  text-align: center;
+  color: var(--gray-500);
+  padding: var(--spacing-2xl);
+}
+
+.info {
+  text-align: center;
+  color: var(--gray-600);
+  margin-top: var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
